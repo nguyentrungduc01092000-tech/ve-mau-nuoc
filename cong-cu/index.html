@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Công cụ pha màu và tính giấy màu nước</title>
+<meta name="description" content="Công cụ pha màu từ 6 màu gốc theo tỉ lệ, tính giấy và nước theo khổ giấy, bảng tra độ ướt của giấy cho người mới vẽ màu nước.">
+<link rel="canonical" href="https://appkit.click/cong-cu/">
+<link rel="stylesheet" href="../style.css">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1934454305970765" crossorigin="anonymous"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Noto+Serif:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="site-name" href="../">Học vẽ màu nước cho người mới<small>appkit.click</small></a>
+    <nav class="site-nav" aria-label="Điều hướng chính">
+      <a href="../">Trang chủ</a>
+      <a href="../bat-dau-tu-so-0/">Bắt đầu từ số 0</a>
+      <a href="../ky-thuat-co-ban/">Kỹ thuật cơ bản</a>
+      <a href="../bai-tap-ve-nho/">Bài tập vẽ nhỏ</a>
+      <a href="../sua-loi-va-giu-tranh/">Sửa lỗi và giữ tranh</a>
+      <a href="../tai-lieu-in-duoc/">Tài liệu in được</a>
+      <a href="../cong-cu/" class="is-current" aria-current="page">Công cụ</a>
+      <a href="../gioi-thieu/">Giới thiệu</a>
+      <a href="../lien-he/">Liên hệ</a>
+    </nav>
+  </div>
+</header>
+<main class="page">
+<h1>Công cụ pha màu và tính giấy màu nước</h1>
+<p>Trang này gom ba tiện ích nhỏ cho người mới: thử pha hai màu gốc theo tỉ lệ trước khi tốn giấy, ước lượng giấy và nước cần chuẩn bị theo khổ giấy, và bảng tra độ ướt của giấy để chọn kỹ thuật. Mọi tính toán chạy ngay trên trình duyệt của bạn; trang không thu thập và không gửi đi dữ liệu nào. Kết quả pha màu là màu dự kiến để tham khảo — sắc tố thật của từng hãng và loại giấy bạn dùng sẽ cho màu hơi khác, vì vậy luôn thử một vệt trên giấy nháp cùng loại với tranh và đợi vệt thử khô hẳn trước khi tô mảng lớn.</p>
+
+<h2>1. Thử pha màu từ 6 màu gốc</h2>
+<p>Sáu màu gốc gồm ba màu lõi — vàng nghệ, hồng cánh sen, xanh ultramarine — và ba màu bổ sung — vàng chanh, đỏ son, xanh phthalo. Chọn hai màu, kéo tỉ lệ, rồi chọn độ loãng của hỗn hợp. Ô màu bên dưới cho xem màu dự kiến; dòng ghi chú cho biết cặp bạn chọn thường cho màu sạch hay màu trầm, theo quy tắc hai màu nghiêng về phía nhau cho màu sạch, nghiêng ra xa nhau cho màu trầm. Cách pha đầy đủ, gồm màu tối, xám, nâu và màu da, nằm trong bài <a href="/bat-dau-tu-so-0/pha-mau-co-ban-6-mau-goc/">Pha màu cơ bản: 6 màu gốc pha thành màu mới</a>.</p>
+<div class="tool-box">
+<p><label>Màu thứ nhất <select id="mau1">
+<option value="vangNghe">Vàng nghệ (vàng ấm)</option>
+<option value="vangChanh">Vàng chanh (vàng lạnh)</option>
+<option value="hong">Hồng cánh sen (đỏ lạnh)</option>
+<option value="doSon">Đỏ son (đỏ ấm)</option>
+<option value="ultra">Xanh ultramarine (xanh ấm)</option>
+<option value="phthalo">Xanh phthalo (xanh lạnh)</option>
+</select></label></p>
+<p><label>Màu thứ hai <select id="mau2">
+<option value="hong">Hồng cánh sen (đỏ lạnh)</option>
+<option value="vangNghe">Vàng nghệ (vàng ấm)</option>
+<option value="vangChanh">Vàng chanh (vàng lạnh)</option>
+<option value="doSon">Đỏ son (đỏ ấm)</option>
+<option value="ultra">Xanh ultramarine (xanh ấm)</option>
+<option value="phthalo">Xanh phthalo (xanh lạnh)</option>
+</select></label></p>
+<p><label>Tỉ lệ màu thứ nhất: <span id="tiLeNhan">50%</span> <input type="range" id="tiLe" min="5" max="95" step="5" value="50"></label></p>
+<p><label>Độ loãng <select id="doLoang">
+<option value="0">Đặc — ít nước, màu đậm</option>
+<option value="0.35" selected>Vừa — wash thông thường</option>
+<option value="0.65">Loãng — nhiều nước, màu nhạt</option>
+</select></label></p>
+<div id="oMau" style="height:96px;border:1px solid #999;border-radius:10px;background:#e8a13a" role="img" aria-label="Ô xem trước màu pha dự kiến"></div>
+<p id="ketQuaPha"><strong>Màu dự kiến:</strong> cam đào trầm. Cặp vàng nghệ và hồng cánh sen nghiêng ra xa nhau nên cho cam trầm, hợp màu đất và màu da.</p>
+<p>Lưu ý khi pha thật: xanh phthalo và hồng cánh sen rất mạnh, chỉ nên chấm bằng đầu cọ rồi tăng dần. Màu khô trên giấy luôn nhạt hơn lúc ướt một nấc, nên pha đậm hơn mức bạn muốn một chút rồi thử lại trên giấy nháp.</p>
+</div>
+
+<h2>2. Tính giấy và nước theo khổ giấy</h2>
+<p>Chọn khổ giấy, số tờ bạn định vẽ, định lượng giấy và cách bạn thường vẽ. Công cụ ước lượng diện tích mỗi tờ, tổng diện tích, khối lượng giấy và lượng nước cần chuẩn bị để làm ướt giấy. Lượng nước là ước lượng thực hành để chuẩn bị lọ nước và khăn giấy, không phải định mức của hãng giấy: giấy cotton giữ nước khác giấy cellulose, phòng ẩm khác phòng khô. Ví dụ tính sẵn: 20 tờ A5 giấy 300 gsm có tổng diện tích khoảng 0,62 m², khối lượng khoảng 186 g; làm ướt toàn tờ mỗi tờ cần khoảng 3,7 ml nước trên mặt giấy. Cách đọc nhãn giấy và bài thử năm phút nằm trong bài <a href="/bat-dau-tu-so-0/chon-giay-va-co-mau-nuoc/">Chọn giấy và cọ màu nước: đọc nhãn và thử trước khi mua</a>.</p>
+<div class="tool-box">
+<p><label>Khổ giấy <select id="khoGiay">
+<option value="10.5x14.8">A6 / bưu thiếp (10,5 × 14,8 cm)</option>
+<option value="14.8x21" selected>A5 (14,8 × 21 cm)</option>
+<option value="21x29.7">A4 (21 × 29,7 cm)</option>
+<option value="23x31">23 × 31 cm</option>
+<option value="31x41">31 × 41 cm</option>
+</select></label></p>
+<p><label>Số tờ <input type="number" id="soTo" min="1" max="500" value="20"></label></p>
+<p><label>Định lượng giấy <select id="dinhLuong">
+<option value="200">200 gsm</option>
+<option value="300" selected>300 gsm</option>
+<option value="640">640 gsm</option>
+</select></label></p>
+<p><label>Cách vẽ thường dùng <select id="cachVe">
+<option value="120" selected>Loang màu ướt toàn tờ (wet-on-wet)</option>
+<option value="60">Wash một phần tờ, còn lại vẽ khô</option>
+<option value="20">Chủ yếu nét khô và chi tiết</option>
+</select></label></p>
+<p id="ketQuaGiay"><strong>Kết quả ước lượng:</strong> mỗi tờ khoảng 0,031 m²; 20 tờ tổng khoảng 0,62 m²; khối lượng giấy khoảng 186 g; nước làm ướt khoảng 3,7 ml mỗi tờ, tổng khoảng 75 ml cho 20 tờ.</p>
+<p>Mẹo chuẩn bị: luôn có hai lọ nước, một lọ rửa cọ và một lọ nước sạch để pha màu, cộng một khăn giấy hoặc khăn vải để chấm bớt nước trên cọ. Nước trong lọ rửa đục nhanh hơn bạn nghĩ; thay nước khi nó bắt đầu làm màu pha bị xỉn.</p>
+</div>
+
+<h2>3. Bảng tra độ ướt của giấy</h2>
+<p>Độ ướt của giấy quyết định kỹ thuật nào dùng được ở thời điểm đó. Nhìn mặt giấy và sờ nhẹ mu bàn tay lên mép giấy để nhận biết mức ướt, rồi đối chiếu bảng dưới đây.</p>
+<table><thead><tr><th>Mức ướt</th><th>Dấu hiệu nhận biết</th><th>Kỹ thuật hợp lúc này</th><th>Điều nên tránh</th></tr></thead><tbody>
+<tr><td>Ướt bóng</td><td>Mặt giấy bóng đều như gương, nước đọng thành màng</td><td>Loang màu wet-on-wet, chuyển màu bầu trời</td><td>Quệt cọ qua lại làm mất độ đều của màng nước</td></tr>
+<tr><td>Ẩm đều</td><td>Bóng đã mất, giấy còn mát và ẩm</td><td>Thêm màu đậm vào vùng cần nhấn, vẽ mây</td><td>Thêm nước sạch vào một điểm, dễ sinh vệt hình hoa</td></tr>
+<tr><td>Gần khô</td><td>Giấy chỉ còn hơi ẩm, màu bắt đầu nhạt đi</td><td>Chờ khô hẳn; chuẩn bị màu cho lớp tiếp theo</td><td>Chồng lớp ngay, lớp dưới sẽ bị nhấc lên</td></tr>
+<tr><td>Khô hẳn</td><td>Giấy phẳng, không mát, màu đã ổn định</td><td>Nét khô wet-on-dry, chồng lớp glazing, chi tiết</td><td>Làm ướt lại một vùng nhỏ giữa mảng khô</td></tr>
+</tbody></table>
+<p>Ba bài kỹ thuật tương ứng: <a href="/ky-thuat-co-ban/ky-thuat-loang-mau-wet-on-wet/">Kỹ thuật loang màu wet-on-wet cho người mới</a>, <a href="/ky-thuat-co-ban/ve-tren-giay-kho-wet-on-dry/">Vẽ trên giấy khô (wet-on-dry): nét sắc, chồng lớp, chi tiết</a> và <a href="/ky-thuat-co-ban/chong-lop-trong-suot-glazing/">Chồng lớp trong suốt (glazing): xây chiều sâu từng lớp mỏng</a>. Gặp vệt loang hình hoa, màu đục hay mất vùng trắng, tra bảng quyết định nhanh trong bài <a href="/sua-loi-va-giu-tranh/7-loi-thuong-gap-khi-moi-ve-mau-nuoc/">7 lỗi thường gặp khi mới vẽ màu nước và cách sửa</a>.</p>
+
+<h2>Giới hạn của công cụ</h2>
+<p>Ô màu dự kiến trộn màu theo giá trị hiển thị gần đúng của từng sắc tố, không mô phỏng phản ứng hóa học thật giữa các hãng màu. Hai hộp màu khác hãng có cùng tên gọi vẫn có thể pha ra kết quả lệch nhau. Lượng nước ước lượng cũng thay đổi theo loại giấy, độ ẩm phòng và tốc độ tay vẽ. Công cụ giúp bạn chuẩn bị và thử ý tưởng nhanh; bảng pha màu bạn tự làm trên giấy của mình, như bài tập trong bài pha màu, mới là tài liệu tra cứu đáng tin nhất cho hộp màu của bạn.</p>
+
+<script>
+(function(){
+var MAU={vangNghe:{ten:"vàng nghệ",rgb:[232,161,58]},vangChanh:{ten:"vàng chanh",rgb:[245,214,64]},hong:{ten:"hồng cánh sen",rgb:[214,40,110]},doSon:{ten:"đỏ son",rgb:[228,72,40]},ultra:{ten:"xanh ultramarine",rgb:[38,64,150]},phthalo:{ten:"xanh phthalo",rgb:[0,110,130]}};
+var CAP={"hong|vangNghe":"cam đào trầm. Cặp này nghiêng ra xa nhau nên cho cam trầm, hợp màu đất và màu da",
+"doSon|vangChanh":"cam sáng. Cặp này nghiêng về phía nhau nên cho cam sạch, hợp hoa và hoàng hôn",
+"phthalo|vangChanh":"xanh lá sáng. Cặp này nghiêng về phía nhau nên cho xanh lá sạch, hợp lá non",
+"ultra|vangNghe":"xanh lá trầm ngả ô liu. Cặp này nghiêng ra xa nhau nên cho xanh trầm, hợp lá già và bóng cây",
+"hong|ultra":"tím sáng. Cặp này nghiêng về phía nhau nên cho tím trong, hợp hoa và bóng đổ",
+"doSon|phthalo":"tím trầm. Cặp này nghiêng ra xa nhau nên cho tím xỉn, hợp bóng tối và màu đất",
+"phthalo|vangNghe":"xanh lá vừa, hơi trầm. Thêm vàng chanh nếu muốn lá sáng hơn",
+"doSon|vangNghe":"cam ấm. Thêm đỏ son từng chút vì cam dễ ngả đỏ rất nhanh",
+"hong|vangChanh":"cam hồng nhạt khi pha loãng. Cặp này dễ đục nếu thêm màu thứ ba",
+"doSon|ultra":"tím nâu trầm. Hợp bóng đổ ấm và màu tối không dùng đen",
+"hong|phthalo":"tím xanh trầm. Phthalo rất mạnh, chỉ chấm đầu cọ",
+"ultra|vangChanh":"xanh lá vừa ngả lạnh. Hợp lá trong bóng râm",
+"vangChanh|vangNghe":"vàng trung gian giữa ấm và lạnh. Hai màu vàng cùng họ nên trộn chỉ dịch sắc vàng ấm hơn hoặc lạnh hơn, không tạo họ màu mới; lệch về vàng chanh thì sáng và lạnh hơn, lệch về vàng nghệ thì ấm và trầm hơn",
+"phthalo|ultra":"xanh dương ngả ngọc. Hai màu xanh cùng họ nên trộn chỉ dịch sắc xanh ấm hơn hoặc lạnh hơn, không tạo họ màu mới; phthalo rất mạnh nên chỉ chấm đầu cọ, thêm từng chút vào ultramarine",
+"doSon|hong":"đỏ hồng trung gian giữa ấm và lạnh. Hồng cánh sen và đỏ son cùng họ đỏ nên trộn chỉ dịch sắc đỏ lạnh hơn hoặc ấm hơn, không tạo họ màu mới; hồng rất mạnh nên thêm từng chút vào đỏ son"};
+function el(id){return document.getElementById(id);}
+function pha(){
+var a=el("mau1").value,b=el("mau2").value,p=parseInt(el("tiLe").value,10)/100,loang=parseFloat(el("doLoang").value);
+el("tiLeNhan").textContent=el("tiLe").value+"%";
+var rgb=[0,1,2].map(function(i){var v=MAU[a].rgb[i]*p+MAU[b].rgb[i]*(1-p);v=v+(255-v)*loang;return Math.round(v);});
+el("oMau").style.background="rgb("+rgb.join(",")+")";
+var khoa=[a,b].sort().join("|");
+var moTa=CAP[khoa]||("màu trộn của "+MAU[a].ten+" và "+MAU[b].ten+". Thử trên giấy nháp để xem độ sạch thật của cặp này");
+if(a===b){moTa="một màu "+MAU[a].ten+" nguyên chất. Chọn hai màu khác nhau để xem màu pha";}
+else if(p<=0.15||p>=0.85){var chinh=p>=0.85?MAU[a].ten:MAU[b].ten,phu=p>=0.85?MAU[b].ten:MAU[a].ten;moTa+=" — lưu ý tỉ lệ đang lệch hẳn (một màu chiếm từ 85% trở lên): kết quả chủ yếu là "+chinh+", "+phu+" chỉ nhuộm nhẹ, nên mô tả cặp màu ở trên chỉ rõ nhất khi hai màu gần cân bằng; muốn thấy rõ màu pha, hãy tăng dần màu ít hơn từng nấc 5% và thử lại trên giấy nháp";}
+el("ketQuaPha").innerHTML="<strong>Màu dự kiến:</strong> "+moTa+".";
+}
+function giay(){
+var kho=el("khoGiay").value.split("x"),rong=parseFloat(kho[0]),dai=parseFloat(kho[1]);
+var soTo=Math.min(500,Math.max(1,parseInt(el("soTo").value,10)||1)),gsm=parseInt(el("dinhLuong").value,10),heSo=parseInt(el("cachVe").value,10);
+var dtTo=rong*dai/10000,dtTong=dtTo*soTo,khoiLuong=dtTong*gsm,nuocTo=dtTo*heSo,nuocTong=nuocTo*soTo;
+function so(x,n){return x.toFixed(n).replace(".",",");}
+var nuocTongTxt=nuocTong<1?"&lt;1":Math.round(nuocTong);
+el("ketQuaGiay").innerHTML="<strong>Kết quả ước lượng:</strong> mỗi tờ khoảng "+so(dtTo,3)+" m²; "+soTo+" tờ tổng khoảng "+so(dtTong,2)+" m²; khối lượng giấy khoảng "+Math.round(khoiLuong)+" g; nước làm ướt khoảng "+so(nuocTo,1)+" ml mỗi tờ, tổng khoảng "+nuocTongTxt+" ml cho "+soTo+" tờ.";
+}
+["mau1","mau2","tiLe","doLoang"].forEach(function(id){el(id).addEventListener("input",pha);el(id).addEventListener("change",pha);});
+["khoGiay","soTo","dinhLuong","cachVe"].forEach(function(id){el(id).addEventListener("input",giay);el(id).addEventListener("change",giay);});
+pha();giay();
+})();
+</script>
+</main>
+<footer class="site-footer"><div class="wrap"><p>Học vẽ màu nước cho người mới. <a href="../gioi-thieu/">Giới thiệu</a> · <a href="../lien-he/">Liên hệ</a> · <a href="../chinh-sach-bao-mat/">Chính sách bảo mật</a> · <a href="/tac-gia/">Tác giả</a></p><p class="credit">Ảnh trong bài gồm sơ đồ minh họa và ảnh stock từ Pexels; nguồn từng ảnh ghi rõ trong bài.</p></div></footer>
+</body>
+</html>
